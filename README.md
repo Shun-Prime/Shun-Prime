@@ -1,29 +1,34 @@
-# Aladejana Ahmed Oluwaseun
+# Hi, I’m Seun Aladejana
 
-Full-stack developer based in Port Harcourt, Nigeria. I build web applications for teams that need to track work, manage documents and serve customers.
+I’m a full-stack developer and branch manager in Port Harcourt, Nigeria. I build web applications for teams that handle documents, customer enquiries and day-to-day operations.
 
-I came to software development through operations. Watching the same application details get entered at several desks led me to build a private mortgage workflow platform. That experience still shapes how I design software. I start by following one task from the person who enters it to the person who needs it next.
+[**View my portfolio**](https://shun-planet.github.io/Shun-planet/) · [Get in touch](mailto:aladejanashun.p@gmail.com)
 
-[Open my interactive portfolio](https://shun-planet.github.io/Shun-planet/)
+## Selected work
 
-## Selected projects
+**[Primercado](https://shun-planet.github.io/primercado/)** · [Source](https://github.com/Shun-planet/primercado)
 
-| Project | What to try | Built with |
+A marketplace demo with 38 listings, location filters and a cart that groups totals by currency. Try a meal and a rental to see how the detail view adapts to the type of listing.
+
+**[Stauri Integrated Services](https://shun-planet.github.io/stauri-integrated/)** · [Source](https://github.com/Shun-planet/stauri-integrated)
+
+A React and TypeScript site for an engineering contractor. Choose a service to prefill an enquiry or browse the project gallery with the keyboard.
+
+**Mortgage operations platform** · Private company project
+
+At work I saw application details being retyped at several desks. I built a workflow that reuses those details for calculations, document preparation and review. The application and customer data are private.
+
+## Browser projects
+
+| Demo | Explore | Source |
 | --- | --- | --- |
-| [Primercado](https://github.com/Shun-planet/primercado) | Browse 38 listings, compare vendors and update a persistent cart | JavaScript, Node.js |
-| [Stauri Integrated Services](https://github.com/Shun-planet/stauri-integrated) | Explore a keyboard-accessible gallery and carry a service choice into an enquiry | React, TypeScript, esbuild |
-| [First XI](https://shun-planet.github.io/Shun-planet/first-xi.html) | Move eleven players, switch formations and undo tactical changes on a football pitch. | SVG · Pointer events |
-| [Framecut](https://shun-planet.github.io/Shun-planet/framecut.html) | Pan and zoom a photo, choose a crop ratio and export a PNG on your device. | Canvas · Image processing |
-| [Pocket Ledger](https://shun-planet.github.io/Shun-planet/ledger.html) | Explore a month of sample spending, compare categories and export your own entries. | Data visualisation · CSV |
-| [Daylist](https://github.com/Shun-planet/My-To-do-list) | Filter tasks, track progress and undo a removal | JavaScript, localStorage |
-| [Dicee](https://github.com/Shun-planet/Dicee) | Play a first-to-five match with accessible score updates | HTML, CSS, JavaScript |
+| [First XI](https://shun-planet.github.io/Shun-planet/first-xi.html) | Set up a midfield, drag players and undo changes | [SVG and pointer events](https://github.com/Shun-planet/Shun-planet/blob/main/first-xi.html) |
+| [Framecut](https://shun-planet.github.io/Shun-planet/framecut.html) | Crop photos locally with a composition grid | [Canvas and File API](https://github.com/Shun-planet/Shun-planet/blob/main/framecut.html) |
+| [Pocket Ledger](https://shun-planet.github.io/Shun-planet/ledger.html) | Compare expenses and export a monthly CSV | [JavaScript and browser storage](https://github.com/Shun-planet/Shun-planet/blob/main/ledger.html) |
+| [Daylist](https://shun-planet.github.io/My-To-do-list/) | Edit tasks and recover a removed item | [Task state](https://github.com/Shun-planet/My-To-do-list) |
+| [Dicee](https://shun-planet.github.io/Dicee/) | Play a two-player match and track recent rolls | [Game logic](https://github.com/Shun-planet/Dicee) |
+| [TowerHR](https://shun-planet.github.io/TowerHR/) | Explore an HR dashboard prototype | [Interface design](https://github.com/Shun-planet/TowerHR) |
 
-## Run the browser tools locally
+The three tools in this repository share `studio.css`. Open each HTML file directly to run it. The portfolio homepage uses sibling GitHub Pages sites for project previews.
 
-Download this repository and open `index.html`. First XI, Framecut and Pocket Ledger share `studio.css` and need no build step. The photo never leaves the device. Pocket Ledger uses local browser storage, so use sample data on shared devices.
-
-## How I work
-
-I use React and TypeScript for interfaces, Node.js and Express for APIs, and PostgreSQL with Prisma for relational data. I also enjoy building small browser tools that work without a server.
-
-I’m open to remote software engineering roles and freelance web projects.
+I work with React, TypeScript, Node.js, Express, PostgreSQL and Prisma. I’m open to remote engineering roles and freelance projects.
