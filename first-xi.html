@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>First XI | Football tactics board</title><link href="studio.css" rel="stylesheet">
+<style>
+body{--bg:#f4f2e9;--accent:#142a48;--ink:#142a48}
+#pitch{position:relative;background:repeating-linear-gradient(#206848 0 10%,#216e4c 10% 20%);aspect-ratio:78/100;border-radius:16px;max-width:510px;width:100%;justify-self:center;user-select:none}
+svg{width:100%;height:100%;position:absolute;inset:0}
+.player{position:absolute;transform:translate(-50%,-50%);padding:0;width:clamp(34px,9vw,46px);height:clamp(34px,9vw,46px);min-height:0;border-radius:50%;background:#fff;color:#122e4b;border:2px solid #132f4e;font:bold 14px system-ui;touch-action:none;box-shadow:0 3px 9px #0004;cursor:grab}
+.player:first-of-type{background:#ffc866}
+.player[aria-pressed=true]{outline:3px solid #fcff83;outline-offset:3px;z-index:2}
+.player:focus-visible{box-shadow:0 0 0 6px #fff9}
+#pitch span{position:absolute;left:50%;top:100%;transform:translateX(-50%);background:#122e49;color:white;border-radius:4px;padding:2px 5px;font:700 11px monospace;white-space:nowrap}
+#tip{padding:16px;background:#edf3df;border-radius:12px}
+#change{width:100%}#status{font-size:14px}
+@media(max-width:740px){.grid{gap:28px}}
+</style>
+<main><header><b>First XI / Coaching board</b><a href="./">Back to portfolio</a></header>
+<div class="row"><h1>Shape your team</h1><select id="shape" aria-label="Formation" style="width:auto"><option>4-1-2-2-1</option><option>4-5-1</option><option>4-3-3</option><option>3-5-2</option></select></div>
+<p>Drag a player, or select one and tap the pitch. Use the arrow keys for small adjustments.</p>
+<div class="grid"><div id="pitch" role="group" aria-label="Football pitch">
+<svg viewBox="0 0 780 1000" fill="none" stroke="#ffffff99" stroke-width="3" aria-hidden="true">
+<rect x="35" y="35" width="710" height="930"/><path d="M35 500H745 M190 35V200H590V35 M290 35V95H490V35 M190 965V800H590V965 M290 965V905H490V965 M310 200Q390 265 470 200 M310 800Q390 735 470 800"/><circle cx="390" cy="500" r="95"/><circle cx="390" cy="500" r="5" fill="white"/></svg></div>
+<section class="panel"><small>Selected player</small><h2 id="chosen"></h2>
+<form><label>Player label<input id="name" maxlength="8" required pattern=".*\S.*" autocomplete="off"></label><button class="primary" id="change">Apply label</button></form>
+<p id="tip"></p><div class="row"><button id="undo">Undo</button><button id="reset">Reset shape</button></div><p id="status" role="status">Changes last until you close or refresh this page.</p></section></div></main>
+<script>
+const $=id=>document.getElementById(id),pitch=$('pitch');
+const shapes={
+ '4-1-2-2-1':['LB CB CB RB','DM','CM CM','LW RW','ST'],
+ '4-5-1':['LB CB CB RB','LM CM DM CM RM','ST'],
+ '4-3-3':['LB CB CB RB','CM DM CM','LW ST RW'],
+ '3-5-2':['CB CB CB','LWB CM DM CM RWB','ST ST']
+};
+const tips=['Keep the holding midfielder behind the two central midfielders. Can both receive on the half-turn?','Slide the five across together. Ask the far winger to tuck inside.','Keep the wingers wide and let one central midfielder support the striker.','Ask one wing-back to hold when the other goes forward.'];
+let players=[],selected=5,historyStack=[],drag=null,formation;
+const buttons=Array.from({length:11},(_,i)=>{
+  const button=document.createElement('button');
+  button.className='player';button.innerHTML=(i+1)+'<span></span>';pitch.append(button);
+  button.onpointerdown=e=>{
+    selected=i;render();button.setPointerCapture(e.pointerId);
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY,moved:false};
+  };
+  button.onpointermove=e=>{
+    if(!drag||drag.id!==e.pointerId)return;
+    if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<4)return;
+    if(!drag.moved)remember();
+    drag.moved=true;place(e);
+  };
+  button.onlostpointercapture=()=>drag=null;
+  button.onclick=()=>{selected=i;render()};
+  button.onkeydown=e=>{
+    const delta={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];
+    if(!delta)return;
+    e.preventDefault();selected=i;remember();move(players[i].x+delta[0],players[i].y+delta[1]);
+  };
+  return button;
+});
+function remember(){
+  historyStack.push(structuredClone({players,selected,formation}));
+  if(historyStack.length>60)historyStack.shift();
+}
+function setup(){
+  formation=$('shape').value;
+  const lines=shapes[formation];
+  players=[{name:'GK',x:50,y:90}];
+  lines.forEach((line,r)=>{
+    const labels=line.split(' ');
+    labels.forEach((name,i)=>players.push({name,x:labels.length===1?50:11+i*78/(labels.length-1),y:73-r*62/(lines.length-1)}));
+  });
+  selected=players.findIndex(p=>p.name==='DM');render();
+}
+function render(){
+  players.forEach((p,i)=>{
+    const button=buttons[i];
+    button.style.left=p.x+'%';button.style.top=p.y+'%';
+    button.setAttribute('aria-pressed',String(selected===i));
+    button.setAttribute('aria-label','Player '+(i+1)+' '+p.name);
+    button.querySelector('span').textContent=p.name;
+  });
+  $('name').value=players[selected].name;
+  $('chosen').textContent='No. '+(selected+1)+' · '+players[selected].name;
+  $('undo').disabled=!historyStack.length;
+  $('tip').textContent=tips[$('shape').selectedIndex];
+}
+function move(x,y){
+  players[selected].x=Math.max(7,Math.min(93,x));
+  players[selected].y=Math.max(6,Math.min(90,y));render();
+}
+function place(e){
+  const rect=pitch.getBoundingClientRect();
+  move(100*(e.clientX-rect.left)/rect.width,100*(e.clientY-rect.top)/rect.height);
+}
+pitch.onclick=e=>{if(!e.target.closest('button')){remember();place(e)}};
+$('shape').onchange=$('reset').onclick=()=>{remember();setup()};
+$('undo').onclick=()=>{
+  if(!historyStack.length)return;
+  ({players,selected,formation}=historyStack.pop());$('shape').value=formation;render();
+};
+document.querySelector('form').onsubmit=e=>{e.preventDefault();remember();players[selected].name=$('name').value.trim();render()};
+setup();
+</script></html>

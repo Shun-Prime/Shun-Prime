@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pocket Ledger | Spending dashboard</title><link href="studio.css" rel="stylesheet">
+<style>
+body{--accent:#245444;--bg:#f2f4ed}
+.total{background:#164536;color:white;padding:24px;border-radius:16px;margin-bottom:24px}
+#amount{display:block;font-size:clamp(30px,5vw,48px);letter-spacing:-.04em;overflow-wrap:anywhere}
+.track{height:12px;background:#eef0ed;border-radius:20px;margin:6px 0 18px;overflow:hidden}
+.track div{height:100%;border-radius:inherit}
+li{padding:14px 0;border-top:1px solid #8883}ul{padding:0;list-style:none}
+li span{overflow-wrap:anywhere;flex:1}li button{font-size:14px}
+#note{color:#396750;font-size:14px}form button{width:100%}
+</style>
+<main><header><b>Pocket Ledger</b><a href="./">Back to portfolio</a></header>
+<div class="row"><h1>Spending overview</h1><input style="width:auto" aria-label="Month" id="month" type="month" required></div>
+<p>See where your money goes each month. Your entries stay in this browser.</p>
+<div class="grid"><section class="panel"><div class="total"><small id="mode"></small><strong id="amount" aria-live="polite"></strong><span id="count"></span></div>
+<h2>By category</h2><div id="chart"></div><button id="demo">Use my own entries</button></section>
+<form class="panel"><h2>Add an expense</h2>
+<label>Description<input id="memo" placeholder="Lunch" required maxlength="65" pattern=".*\S.*"></label>
+<label>Amount (NGN)<input id="value" type="number" min=".01" max="999999999" step=".01" required placeholder="2500"></label>
+<label>Category<select id="category"></select></label>
+<button class="primary">Add expense</button><p id="note" role="status"></p></form></div>
+<section class="panel" style="margin-top:22px"><div class="row"><h2>Transactions</h2><button id="export">Export CSV</button></div><ul id="entries"></ul></section></main>
+<script>
+const $=id=>document.getElementById(id);
+const categories=['Food','Transport','Home','Data','Other'];
+const colours=['#14765b','#da8640','#6058b2','#4483ad','#9c5666'];
+const formatter=new Intl.NumberFormat('en-NG',{style:'currency',currency:'NGN',minimumFractionDigits:0,maximumFractionDigits:2});
+const money=kobo=>formatter.format(kobo/100);
+const now=new Date();
+$('month').value=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
+categories.forEach(name=>$('category').add(new Option(name,name)));
+const sample=[['Groceries',19500,0],['Bus fares',6200,1],['Electricity',12000,2],['Internet',8500,3],['Lunch',3500,0]].map(([memo,n,c])=>({memo,kobo:n*100,category:categories[c],month:$('month').value}));
+let rows=[],preview=true;
+try{
+  const data=JSON.parse(localStorage.getItem('ledger.v1'));
+  if(Array.isArray(data)){rows=data;preview=false}
+}catch{}
+function save(){
+  try{localStorage.setItem('ledger.v1',JSON.stringify(rows))}
+  catch{$('note').textContent='Storage unavailable. Changes are temporary.'}
+  render();
+}
+function current(){return (preview?sample:rows).filter(r=>r.month===$('month').value)}
+function render(){
+  const items=current(),total=items.reduce((a,r)=>a+r.kobo,0);
+  $('amount').textContent=money(total);
+  $('mode').textContent=preview?'Sample data':'Your expenses';
+  $('demo').textContent=preview?'Use my own entries':'View sample data';
+  $('note').textContent=preview?'Adding an expense starts your own list without the samples.':'';
+  $('count').textContent=items.length+' transaction'+(items.length===1?'':'s');
+  $('chart').replaceChildren();
+  categories.forEach((name,i)=>{
+    const sum=items.filter(r=>r.category===name).reduce((a,r)=>a+r.kobo,0);
+    const share=total?sum*100/total:0;
+    const div=document.createElement('div');
+    div.innerHTML='<div class="row"><span>'+name+'</span><b>'+money(sum)+' · '+Math.round(share)+'%</b></div><div class="track"><div style="width:'+share+'%;background:'+colours[i]+'"></div></div>';
+    $('chart').append(div);
+  });
+  $('entries').textContent=items.length?'':'No expenses for this month.';
+  $('export').disabled=!items.length;
+  for(const item of items){
+    const li=document.createElement('li');
+    li.className='row';
+    const title=document.createElement('span');
+    title.textContent=item.memo+' · '+item.category;
+    const price=document.createElement('strong');
+    price.textContent=money(item.kobo);
+    li.append(title,price);
+    if(!preview){
+      const btn=document.createElement('button');
+      btn.textContent='Remove';
+      btn.onclick=()=>{rows=rows.filter(x=>x!==item);save()};
+      li.append(btn);
+    }
+    $('entries').append(li);
+  }
+}
+$('demo').onclick=()=>{preview=!preview;if(preview)$('month').value=sample[0].month;render()};
+$('month').onchange=render;
+document.querySelector('form').onsubmit=e=>{
+  e.preventDefault();
+  if(!$('month').reportValidity())return;
+  preview=false;
+  rows.unshift({month:$('month').value,memo:$('memo').value.trim(),category:$('category').value,kobo:Math.round(Number($('value').value)*100)});
+  e.target.reset();save();$('memo').focus();
+};
+$('export').onclick=()=>{
+  const quote=s=>'"'+s.replace(/^([=+@-])/,"'$1").replaceAll('"','""')+'"';
+  const lines=current().map(r=>[r.month,quote(r.memo),r.category,(r.kobo/100).toFixed(2)].join(','));
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob(['Month,Description,Category,NGN\r\n'+lines.join('\r\n')],{type:'text/csv'}));
+  a.download='expenses-'+$('month').value+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+render();
+</script></html>
