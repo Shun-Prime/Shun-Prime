@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 230" role="img" aria-label="Seun Aladejana | Full-stack developer, Port Harcourt, Nigeria">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 230" role="img" aria-label="PrimeWorks Africa | Seun Aladejana, Full-stack developer">
 <rect width="1080" height="230" fill="#061b40"/>
 <path fill="#034694" d="M640 230 785 0h295v230Z"/>
 <path stroke="#83d5ff" stroke-width="14" d="M681 240 846-20m-112 260L899-20"/>
 <g fill="none" stroke="white" stroke-width="4" opacity=".8"><circle cx="1080" cy="115" r="97"/><path d="M1080 28H912v174h168m0-134h-94v94h94"/></g>
 <circle cx="931" cy="115" r="7" fill="#83d5ff"/>
-<g font-family="Arial, sans-serif"><text x="52" y="111" font-weight="bold" letter-spacing="-3" font-size="72" fill="white">Seun Aladejana<tspan fill="#83d5ff">.</tspan></text>
-<text x="56" y="166" font-size="22" fill="#83d5ff" letter-spacing="1">Full-stack developer  ·  Port Harcourt, Nigeria</text></g></svg>
+<g font-family="Arial, sans-serif"><text x="52" y="111" font-weight="bold" letter-spacing="-3" font-size="66" fill="white">PrimeWorks <tspan fill="#83d5ff">Africa</tspan></text>
+<text x="56" y="166" font-size="20" fill="#83d5ff" letter-spacing="1">Seun Aladejana  ·  Full-stack developer  ·  Port Harcourt</text></g></svg>
