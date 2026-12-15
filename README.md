@@ -1,4 +1,4 @@
-# Hi, I’m Seun Aladejana
+[![Seun Aladejana | Full-stack developer, Port Harcourt](./seun.svg)](https://shun-planet.github.io/Shun-planet/)
 
 I’m a full-stack developer and branch manager in Port Harcourt, Nigeria. I build web applications for teams that handle documents, customer enquiries and day-to-day operations.
 
@@ -14,6 +14,10 @@ A marketplace demo with 38 listings, location filters and a cart that groups tot
 
 A React and TypeScript site for an engineering contractor. Choose a service to prefill an enquiry or browse the project gallery with the keyboard.
 
+**[TowerHR](https://shun-planet.github.io/TowerHR/)** · [Source](https://github.com/Shun-planet/TowerHR)
+
+A branch dashboard with an interactive staff directory, interview calendar and payroll reports in naira. I used footballers for the demo roster, a nod to my Saturday coaching sessions.
+
 **Mortgage operations platform** · Private company project
 
 At work I saw application details being retyped at several desks. I built a workflow that reuses those details for calculations, document preparation and review. The application and customer data are private.
@@ -27,7 +31,6 @@ At work I saw application details being retyped at several desks. I built a work
 | [Pocket Ledger](https://shun-planet.github.io/Shun-planet/ledger.html) | Compare expenses and export a monthly CSV | [JavaScript and browser storage](https://github.com/Shun-planet/Shun-planet/blob/main/ledger.html) |
 | [Daylist](https://shun-planet.github.io/My-To-do-list/) | Edit tasks and recover a removed item | [Task state](https://github.com/Shun-planet/My-To-do-list) |
 | [Dicee](https://shun-planet.github.io/Dicee/) | Play a two-player match and track recent rolls | [Game logic](https://github.com/Shun-planet/Dicee) |
-| [TowerHR](https://shun-planet.github.io/TowerHR/) | Explore an HR dashboard prototype | [Interface design](https://github.com/Shun-planet/TowerHR) |
 
 The three tools in this repository share `studio.css`. Open each HTML file directly to run it. The portfolio homepage uses sibling GitHub Pages sites for project previews.
 
