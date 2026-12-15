@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#034694" />
+    <link rel="icon" href="./primeworks.svg" type="image/svg+xml" />
     <title>PrimeWorks Africa | Seun Aladejana, Full-stack Developer</title>
     <meta
       name="description"
@@ -66,14 +67,6 @@
         color: var(--chelsea);
         text-decoration: underline;
         text-underline-offset: 5px;
-      }
-      .logo {
-        font-size: 24px;
-        letter-spacing: -1.5px;
-        font-weight: 900;
-      }
-      .logo em {
-        color: var(--chelsea);
       }
       nav {
         font-size: 15px;
@@ -248,7 +241,7 @@
       }
       .screen:before {
         display: block;
-        content: "●  ●  ●";
+        content: "â—  â—  â—";
         color: #89b5e1;
         padding: 6px 18px;
         background: #f4f9ff;
@@ -352,9 +345,6 @@
         header {
           height: 76px;
         }
-        .logo {
-          font-size: 22px;
-        }
         nav a:nth-child(2),
         .flex small {
           display: none;
@@ -384,16 +374,6 @@
       body {
         border-top: 6px solid var(--chelsea);
       }
-      .logo:before {
-        content: "";
-        display: inline-block;
-        width: 8px;
-        height: 21px;
-        margin: 0 18px 0 4px;
-        background: var(--chelsea);
-        box-shadow: 10px 0 var(--sky);
-        transform: skew(-24deg);
-      }
       .contact {
         color: var(--chelsea);
         border-color: var(--chelsea);
@@ -418,9 +398,6 @@
         .contact {
           padding: 7px;
         }
-        .logo {
-          font-size: 18px;
-        }
       }
       @media (min-width: 651px) {
         .features article:nth-child(3) {
@@ -437,13 +414,6 @@
         .features article:nth-child(3) small {
           align-self: end;
         }
-      }
-      .logo {
-        white-space: nowrap;
-        letter-spacing: -0.055em;
-      }
-      .logo em {
-        font-style: normal;
       }
       @media (max-width: 540px) {
         header {
@@ -467,31 +437,34 @@
           padding-top: 30px;
         }
       }
+    .logo { display: block; width: clamp(190px, 23vw, 250px); }
+      .logo img { width: 100%; display: block; }
+      @media (max-width:540px) { .logo { width: min(220px, 78vw); } }
     </style>
   </head>
   <body>
     <header>
-      <a class="logo" href="./">PrimeWorks <em>Africa</em></a>
+      <a class="logo" href="./"><img src="./seun.svg#svgView(viewBox(38,26,570,125))" width="570" height="125" style="height:auto" alt="PrimeWorks Africa" /></a>
       <nav>
         <a href="#work">Work</a><a href="#about">About</a
         ><a class="contact" href="mailto:aladejanashun.p@gmail.com"
-          >Get in touch ↗</a
+          >Get in touch â†—</a
         >
       </nav>
     </header>
     <main>
       <section class="hero">
         <div class="intro">
-          <div class="eyebrow">Full-stack developer · Port Harcourt, NG</div>
-          <h1>Hi, I’m Seun.<br /><em>Developer</em><br />&amp; team lead.</h1>
+          <div class="eyebrow">Full-stack developer Â· Port Harcourt, NG</div>
+          <h1>Hi, Iâ€™m Seun.<br /><em>Developer</em><br />&amp; team lead.</h1>
           <p>
             I build tools for the work I know firsthand, from tracking mortgage
             applications at the office to planning midfield drills on Saturday
             mornings.
           </p>
           <div class="links">
-            <a class="cta" href="#work">See my work <span>↓</span></a
-            ><a href="https://github.com/Shun-Prime">GitHub ↗</a>
+            <a class="cta" href="#work">See my work <span>â†“</span></a
+            ><a href="https://github.com/Shun-Prime">GitHub â†—</a>
           </div>
         </div>
         <figure>
@@ -534,72 +507,72 @@
             that information from intake through document review.
           </p>
           <p>
-            I work with React, TypeScript, Node.js, Express and PostgreSQL. I’m
+            I work with React, TypeScript, Node.js, Express and PostgreSQL. Iâ€™m
             open to remote engineering roles and freelance projects.
           </p>
         </div>
       </section>
     </main>
     <footer>
-      <strong>PrimeWorks Africa · Seun Aladejana</strong
-      ><a href="mailto:aladejanashun.p@gmail.com">aladejanashun.p@gmail.com ↗</a
-      ><a href="#">Back to top ↑</a>
+      <strong>PrimeWorks Africa Â· Seun Aladejana</strong
+      ><a href="mailto:aladejanashun.p@gmail.com">aladejanashun.p@gmail.com â†—</a
+      ><a href="#">Back to top â†‘</a>
     </footer>
     <script>
       const work = [
         [
           "Primercado",
           "primercado",
-          "JavaScript · Node.js",
+          "JavaScript Â· Node.js",
           "Explore 38 sample listings, filter by location and adjust quantities in a cart that survives a refresh.",
           "#83d5ff",
         ],
         [
           "Stauri Integrated Services",
           "stauri-integrated",
-          "React · TypeScript",
-          "A marine contractor’s website with keyboard-accessible project photos and service-specific enquiries.",
+          "React Â· TypeScript",
+          "A marine contractorâ€™s website with keyboard-accessible project photos and service-specific enquiries.",
           "#034694",
         ],
         [
           "TowerHR",
           "TowerHR",
-          "HTML · CSS · JavaScript",
+          "HTML Â· CSS Â· JavaScript",
           "Filter a branch roster by department, book interviews and export a monthly payroll report in naira.",
           "#061b40",
         ],
         [
           "First XI",
           "first-xi.html",
-          "SVG · Pointer events",
+          "SVG Â· Pointer events",
           "Set up a formation, move players and undo changes during a coaching session.",
           "#bdeaff",
         ],
         [
           "Framecut",
           "framecut.html",
-          "Canvas · File API",
+          "Canvas Â· File API",
           "Crop a photo for different formats and export a PNG without uploading the original.",
           "#9acbff",
         ],
         [
           "Pocket Ledger",
           "ledger.html",
-          "Data visualisation · CSV",
+          "Data visualisation Â· CSV",
           "Compare spending across categories and export a monthly statement.",
           "#034694",
         ],
         [
           "Daylist",
           "My-To-do-list",
-          "JavaScript · Local storage",
+          "JavaScript Â· Local storage",
           "Plan the day, track progress and recover a task removed by mistake.",
           "#83d5ff",
         ],
         [
           "Dicee",
           "Dicee",
-          "JavaScript · Game state",
+          "JavaScript Â· Game state",
           "Play a first-to-five match with two players and a running score.",
           "#98c7fb",
         ],
@@ -639,7 +612,7 @@
           url +
           '">Open ' +
           title +
-          ' ↗</a><a href="' +
+          ' â†—</a><a href="' +
           source +
           '">Source code</a></div>';
         document.getElementById(i < 3 ? "featured" : "tools").append(card);
