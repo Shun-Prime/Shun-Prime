@@ -1,6 +1,6 @@
-[![Seun Aladejana | Full-stack developer, Port Harcourt](./seun.svg)](https://shun-planet.github.io/Shun-planet/)
+[![PrimeWorks Africa | Seun Aladejana, Full-stack developer](./seun.svg)](https://shun-planet.github.io/Shun-planet/)
 
-I’m a full-stack developer and branch manager in Port Harcourt, Nigeria. I build web applications for teams that handle documents, customer enquiries and day-to-day operations.
+I am Seun Aladejana, a full-stack developer and branch manager in Port Harcourt, Nigeria. I run **PrimeWorks Africa**, where I build web applications for teams handling documents, customer enquiries and day-to-day operations.
 
 [**View my portfolio**](https://shun-planet.github.io/Shun-planet/) · [Get in touch](mailto:aladejanashun.p@gmail.com)
 
